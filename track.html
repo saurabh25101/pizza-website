@@ -1,0 +1,123 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Track Your Order</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f9f9f9;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    justify-content: center;
+    color: #333;
+  }
+  h1 {
+    margin-bottom: 1rem;
+    color: #007BFF;
+  }
+  form {
+    background: white;
+    padding: 1.5rem 2rem;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgb(0 0 0 / 0.1);
+    display: flex;
+    gap: 0.5rem;
+    width: 320px;
+  }
+  input[type="text"] {
+    flex: 1;
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+  }
+  button {
+    padding: 0.55rem 1rem;
+    border: none;
+    background-color: #007BFF;
+    color: white;
+    font-weight: 600;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  button:hover {
+    background-color: #0056b3;
+  }
+  #orderStatus {
+    margin-top: 2rem;
+    width: 320px;
+    background: white;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgb(0 0 0 / 0.05);
+    min-height: 100px;
+    white-space: pre-wrap;
+  }
+  ul {
+    padding-left: 20px;
+  }
+</style>
+</head>
+<body>
+<h1>Track Your Order</h1>
+<form id="trackForm">
+  <input type="text" id="trackingIdInput" placeholder="Enter Tracking ID" required />
+  <button type="submit">Track</button>
+</form>
+
+<div id="orderStatus"></div>
+
+<script>
+  const form = document.getElementById('trackForm');
+  const statusDiv = document.getElementById('orderStatus');
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const trackingId = document.getElementById('trackingIdInput').value.trim();
+    if (!trackingId) {
+      statusDiv.textContent = "Please enter a Tracking ID.";
+      return;
+    }
+
+    statusDiv.textContent = "Fetching order status...";
+
+    try {
+      const response = await fetch(`http://localhost:3003/track-order/${trackingId}`);
+
+      if (!response.ok) {
+        if (response.status === 404) {
+          statusDiv.textContent = "Order not found. Please check your Tracking ID.";
+        } else {
+          statusDiv.textContent = "Failed to fetch order status.";
+        }
+        return;
+      }
+
+      const data = await response.json();
+
+      statusDiv.innerHTML = `
+        <h3>Order Details for ID: ${data.trackingId}</h3>
+        <p><strong>Customer:</strong> ${data.customerName}</p>
+        <p><strong>Status:</strong> ${data.status}</p>
+        <p><strong>Order Date:</strong> ${new Date(data.createdAt).toLocaleString()}</p>
+        <p><strong>Total Amount:</strong> ₹${data.total}</p>
+        <h4>Items:</h4>
+        <ul>
+          ${data.items.map(item => `<li>${item.name} - ${item.quantity} x ₹${item.price}</li>`).join('')}
+        </ul>
+      `;
+    } catch {
+      statusDiv.textContent = "Error fetching order status. Please try again later.";
+    }
+  });
+</script>
+</body>
+</html>

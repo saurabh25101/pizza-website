@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fast Food Menu</title>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
+    />
+    <link rel="stylesheet" href="/public/css/style.css"/>
+  </head>
+  <body>
+    <header>
+      <div class="shoplogo">
+        <img src="/public/images/logo.png" alt="Logo" width="130px"/>
+      </div>
+      <div class="search-container">
+        <input type="text" class="search-bar" placeholder="Search..."/>
+        <button class="search-button">🔍</button>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="track.html">Track Order</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="cart.html">Cart</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section id="home">
+      <div class="hero">
+        <div class="slider">
+          <div
+            class="slide"
+            style="background-image: url('/public/images/hero4.jpg')"
+          >
+            <h1 class="hero-text"> 🍕 Pizza So Good,  Even <br>  Your Diet Sneaks a Bite! 😋</h1>
+          </div>
+          <div
+            class="slide"
+            style="background-image: url('/public/images/snack.jpg')"
+          >
+            <h1 class="hero1">
+              Delicious, Fresh & Fast, <br>Get It Delivered Hot
+            </h1>
+          </div>
+          <div
+            class="slide"
+            style="background-image: url('/public/images/w.jpg')"
+          >
+            <h1 class="hero2">Crispy Snacks,<br> Juicy Treats</h1>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <h3>Our Menu</h3>
+      <div class="menu-grid">
+        <div class="menu-item">
+          <img src="/public/images/Loaded Fries.jpg" alt="Burger" />
+          <h4>Loaded Fries - ₹120</h4>
+          <p>Fries topped with cheese, jalapeños, and sauces.</p>
+          <button
+            class="btn"
+            onclick="addToCart('Loaded Fries', 120, '/public/images/Loaded Fries.jpg')"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="menu-item">
+          <img src="/public/images/Masala Fries.jpg" alt="Burger" />
+          <h4>Masala Fries - ₹80</h4>
+          <p>Fries tossed in a mix of Indian spices.</p>
+          <button
+            class="btn"
+            onclick="addToCart('Masala Fries', 80, '/public/images/Masala Fries.jpg')"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="menu-item">
+          <img src="/public/images/Peri-Peri Fries.webp" alt="Burger" />
+          <h4>Peri-Peri Fries - ₹90</h4>
+          <p>Spicy fries coated with tangy peri-peri seasoning.</p>
+          <button
+            class="btn"
+            onclick="addToCart('Peri-Peri Fries', 90, '/public/images/Peri-Peri Fries.jpg')"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="menu-item">
+          <img src="/public/images/Cheese Fries.jpg" alt="Burger" />
+          <h4>Cheese Fries - ₹100</h4>
+          <p>Fries topped with melted cheese and herbs</p>
+          <button
+            class="btn"
+            onclick="addToCart('Cheese Fries', 100, '/public/images/Cheese Fries.jpg')"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="menu-item">
+          <img src="/public/images/Classic French Fries" alt="Burger" />
+          <h4>Classic French Fries - ₹70</h4>
+          <p>Crispy golden fries seasoned with salt.</p>
+          <button
+            class="btn"
+            onclick="addToCart('Classic French Fries', 70, '/public/images/Classic French Fries')"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="menu-item">
+          <img src="/public/images/Chocolate Milkshake.webp" alt="Burger" />
+          <h4>Chocolate Milkshake - ₹150</h4>
+          <p>Creamy chocolate shake topped with whipped cream.</p>
+          <button
+            class="btn"
+            onclick="addToCart('Chocolate Milkshake', 150, '/public/images/Chocolate Milkshake.webp')"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="menu-item">
+          <img src="/public/images/Vanilla Ice Cream Sundae.jpg" alt="Burger" />
+          <h4>Vanilla Ice Cream Sundae - ₹100</h4>
+          <p>Classic vanilla ice cream with chocolate syrup.</p>
+          <button
+            class="btn"
+            onclick="addToCart('Vanilla Ice Cream Sundae', 100, '/public/images/Vanilla Ice Cream Sundae.jpg')"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="menu-item">
+          <img src="/public/images/Strawberry Smoothie.jpg" alt="Burger" />
+          <h4>Strawberry Smoothie - ₹140</h4>
+          <p>Fresh strawberries blended with milk and yogurt.</p>
+          <button
+            class="btn"
+            onclick="addToCart('Strawberry Smoothie', 140, '/public/images/Strawberry Smoothie.jpg')"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="menu-item">
+          <img src="/public/images/Mango Shake.jpg" alt="Burger" />
+          <h4>Mango Shake - ₹130</h4>
+          <p>Sweet mango shake with a hint of cardamom</p>
+          <button
+            class="btn"
+            onclick="addToCart('Mango Shake', 130, '/public/images/Mango Shake.jpg')"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="menu-item">
+          <img src="/public/images/Brownie Delight.jpg" alt="Burger" />
+          <h4>Brownie Delight - ₹180</h4>
+          <p>Warm brownie served with vanilla ice cream.</p>
+          <button
+            class="btn"
+            onclick="addToCart('Brownie Delight', 180, '/public/images/Brownie Delight.jpg')"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="menu-item">
+          <img src="/public/images/Mountain Dew.jpg" alt="Burger" />
+          <h4>Mountain Dew - ₹55</h4>
+          <p>Citrusy soda with a bold, tangy kick.</p>
+          <button
+            class="btn"
+            onclick="addToCart('Mountain Dew', 55, '/public/images/Mountain Dew.jpg')"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="menu-item">
+          <img src="/public/images/Fanta.png" alt="Burger" />
+          <h4>Fanta - ₹45</h4>
+          <p>Orange-flavored soda with fruity fizz.</p>
+          <button
+            class="btn"
+            onclick="addToCart('Fanta', 45, '/public/images/Fanta.png')"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="menu-item">
+          <img src="/public/images/Pepsi.jpg" alt="Burger" />
+          <h4>Pepsi - ₹50</h4>
+          <p>Sweet and bubbly cola with bold taste.</p>
+          <button
+            class="btn"
+            onclick="addToCart('Pepsi', 50, '/public/images/Pepsi.jpg')"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="menu-item">
+          <img src="/public/images/sprite.jpeg" alt="Burger" />
+          <h4>Sprite - ₹45</h4>
+          <p>Lemon-lime soda with a crisp, clean flavor.</p>
+          <button
+            class="btn"
+            onclick="addToCart('sprite', 45, '/public/images/sprite.jpeg')"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="menu-item">
+          <img src="/public/images/Coca-Cola.jpg" alt="Burger" />
+          <h4>Coca-Cola - ₹50</h4>
+          <p>Classic fizzy cola with a refreshing taste.</p>
+          <button
+            class="btn"
+            onclick="addToCart('Coca-Cola', 50, '/public/images/Coca-Cola.jpg')"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="menu-item">
+          <img src="/public/images/Paneer Tikka Pizza.png" alt="Burger" />
+          <h4>Paneer Tikka Pizza - ₹350</h4>
+          <p>Spicy paneer, tikka sauce, and fresh veggies.</p>
+          <button
+            class="btn"
+            onclick="addToCart('Paneer Tikka Pizza', 350, '/public/images/Paneer Tikka Pizza.png')"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="menu-item">
+          <img src="/public/images/BBQ Chicken Pizza.jpg" alt="Burger" />
+          <h4>BBQ Chicken Pizza - ₹400</h4>
+          <p>BBQ chicken, onions, capsicum, and melted cheese.</p>
+          <button
+            class="btn"
+            onclick="addToCart('BBQ Chicken Pizza', 400, '/public/images/BBQ Chicken Pizza.jpg')"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="menu-item">
+          <img src="/public/images/Veggie Supreme Pizza.jpg" alt="Burger" />
+          <h4>Veggie Supreme Pizza - ₹300</h4>
+          <p>Fresh veggies, cheese, and tangy tomato sauce</p>
+          <button
+            class="btn"
+            onclick="addToCart('Veggie Supreme Pizza', 300, '/public/images/Veggie Supreme Pizza.jpg')"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="menu-item">
+          <img src="/public/images/Pepperoni Feast Pizza.jpg" alt="Soda" />
+          <h4>Pepperoni Feast Pizza - ₹350</h4>
+          <p>Spicy pepperoni slices with cheese and sauce.</p>
+          <button
+            class="btn"
+            onclick="addToCart('Pepperoni Feast Pizza', 350, '/public/images/Pepperoni Feast Pizza.jpg')"
+          >
+            Add to Cart
+          </button>
+        </div>
+
+        <div class="menu-item">
+          <img src="/public/images/Margherita Pizza.jpg" alt="Burger" />
+          <h4>Margherita Pizza - ₹200</h4>
+          <p>Cheesy pizza with tomato sauce and basil.</p>
+          <button
+            class="btn"
+            onclick="addToCart('Margherita Pizza.', 200, '/public/images/Margherita Pizza..jpg')"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="menu-item">
+          <img src="/public/images/Veggie Delight Burger.png" alt="Burger" />
+          <h4>Veggie Delight Burger - ₹120</h4>
+          <p>Grilled veggie patty with fresh tomato and lettuce.</p>
+          <button
+            class="btn"
+            onclick="addToCart('Veggie Delight Burger', 120, '/public/images/Veggie Delight Burger.png')"
+          >
+            Add to Cart
+          </button>
+        </div>
+
+        <div class="menu-item">
+          <img src="/public/images/BBQ Bacon Burger.jpg" alt="Pizza" />
+          <h4>BBQ Bacon Burger - ₹220</h4>
+          <p>Smoky beef patty with bacon and BBQ sauce.</p>
+          <button
+            class="btn"
+            onclick="addToCart('BBQ Bacon Burger', 220, '/public/images/BBQ Bacon Burger.jpg')"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="menu-item">
+          <img src="/public/images/Paneer Tikka Burger.avif" alt="Fries" />
+          <h4>Paneer Tikka Burger - ₹80</h4>
+          <p>Crispy golden fries.</p>
+          <button
+            class="btn"
+            onclick="addToCart('Paneer Tikka Burger', 80, '/public/images/Paneer Tikka Burger.avif')"
+          >
+            Add to Cart
+          </button>
+        </div>
+        <div class="menu-item">
+          <img src="/public/images/classic cheeseburger.webp" alt="Burger" />
+          <h4>Classic Cheeseburger - ₹150</h4>
+          <p>Juicy grilled burger with cheese and lettuce.</p>
+          <button
+            class="btn"
+            onclick="addToCart('classic cheeseburger', 150, '/public/images/classic cheeseburger.webp')"
+          >
+            Add to Cart
+          </button>
+        </div>
+
+        <div class="menu-item">
+          <img src="/public/images/Spicy Chicken Burger.jpg" alt="Burger" />
+          <h4>Spicy Chicken Burger - ₹180</h4>
+          <p>Crispy chicken patty with spicy mayo and lettuce.</p>
+          <button
+            class="btn"
+            onclick="addToCart('Spicy Chicken Burger', 180, '/public/images/Spicy Chicken Burger.jpg')"
+          >
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <!-- Left Section -->
+      <div class="footer-left">
+        <img src="/public/images/logo.png" alt="Logo" />
+        <!-- Replace with your logo -->
+      </div>
+
+      <!-- Center Section -->
+      <div class="footer-center">
+        <p>📞 +91 8009233771</p>
+        <p>📧 saurabhkasaudhan97@gmail.com</p>
+        <p>📞 +91 8527949523</p>
+        <p>📧 prahlad89523@gmail.com</p>
+      </div>
+
+      <!-- Right Section -->
+      <div class="footer-right">
+        <p>© 2024 Your Website</p>
+        <p>Privacy Policy | Terms of Service</p>
+      </div>
+      <div class="footer-newsletter">
+        <p><strong>🍕 Subscribe to Our Newsletter</strong></p>
+        <p>Stay updated with the latest deals and special offers!</p>
+        <form action="#" method="post">
+          <input type="email" placeholder="Enter your email" required />
+          <button type="submit">Subscribe</button>
+        </form>
+      </div>
+    </footer>
+
+    <script src="/public/js/script.js"></script>
+    <script src="/public/js/search-bar.js"></script>
+  </body>
+</html>

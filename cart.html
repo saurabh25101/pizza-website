@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart</title>
+    <link rel="stylesheet" href="/public/css/cart.css">  
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+                <li class="nav-item">
+                    <a href="cart.html" class="nav-link">Order <span class="cart-count">0</span></a>
+                </li>
+                <li class="nav-item"><a href="checkout.html" class="nav-link">Checkout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="cart" class="container cart-container">
+        <h2 class="cart-title">Your Order</h2>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-summary">
+            <strong>Total: ₹0.00</strong>
+        </div>
+        <button class="btn clear-cart-button" onclick="clearCart()">Clear Cart</button>
+        <a href="checkout.html" class="btn checkout-button">Proceed to Checkout</a>
+    </section>
+
+
+    <script src="/public/js/cart.js"></script>
+</body>
+</html>
